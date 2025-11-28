@@ -1,0 +1,51 @@
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <h2 class="login-title">Help Desk - Estágio Supervisionado 2</h2>
+
+    <img src="assets/PNG_Logo_tradicional_cor_luz.png" class="login-image" alt="unicatolica Logo">
+
+    <form class="login-form" [formGroup] = "formGroup" (submit) = "fazerLogin()">
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input
+          matInput 
+          placeholder="Digite seu e-mail" 
+          type="email" 
+          formControlName="email" 
+          required>
+        <mat-error *ngIf="validaCampos('email')"> 
+            <span *ngIf="formGroup.controls['email'].errors?.required">O campo e-mail é obrigatório.</span>
+            <span *ngIf="formGroup.controls['email'].errors?.email">E-mail inválido.</span>
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input 
+            matInput 
+            placeholder="Digite sua senha" 
+            type="password" 
+            formControlName="senha" 
+            required>
+                
+      <mat-error *ngIf="validaCampos('senha')">
+         <span *ngIf="formGroup.controls['senha'].errors?.required">O campo senha é obrigatório.</span>
+         <span *ngIf="formGroup.controls['senha'].errors?.minlength">A senha deve ter no mínimo 3 caracteres.</span>
+      </mat-error>
+
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="login-button" [disabled]="formGroup.invalid" type="submit">
+        Login
+      </button>
+
+    </form>
+
+    <p class="footer-text">
+      Desenvolvido por: <strong>João Pedro Pereira Rabelo</strong>
+    </p>
+
+  </mat-card>
+</div>

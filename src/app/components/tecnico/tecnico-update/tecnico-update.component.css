@@ -1,0 +1,37 @@
+.container {
+    max-width: 600px; /* Largura ideal para formulários de coluna única */
+    margin: 20px auto;
+}
+
+/* Garante que o campo ocupe 100% da largura do formulário */
+.full-width {
+    width: 100%;
+}
+
+/* Estilização da área de checkboxes */
+.perfis-checkbox {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha se houver muitos perfis */
+    gap: 20px; /* Espaço entre os itens */
+    align-items: center;
+}
+
+/* Estilização do texto da data */
+.perfis-checkbox p {
+    width: 100%; /* Força a data a ficar em uma linha separada */
+    color: gray;
+    margin-bottom: 10px;
+}
+
+/* Alinhamento dos botões à direita */
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+mat-card-header {
+    margin-bottom: 20px;
+}

@@ -1,0 +1,39 @@
+.login-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0da3f0, #023b63);
+}
+
+.login-card {
+  width: 400px;
+  text-align: center;
+  padding: 20px;
+}
+
+.login-title {
+  margin-bottom: 10px;
+}
+
+.login-image {
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-button {
+  width: 100%;
+}
+
+.footer-text {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #666;
+}

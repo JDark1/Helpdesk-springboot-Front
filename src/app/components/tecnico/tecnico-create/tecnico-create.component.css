@@ -1,0 +1,27 @@
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.perfis-checkbox {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap; /* Caso tenha muitos perfis, quebra linha */
+    gap: 20px; /* Espaço entre os checkboxes */
+    align-items: center;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+mat-card-header {
+    margin-bottom: 20px;
+}

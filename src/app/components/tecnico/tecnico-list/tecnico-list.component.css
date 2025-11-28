@@ -1,0 +1,43 @@
+.container {
+    width: 100%;
+    padding: 0 2rem; /* Adiciona espaçamento nas laterais */
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: 20px 0; /* Espaço acima e abaixo do título */
+}
+
+/* Botão "Novo Técnico" */
+button {
+    margin-bottom: 20px;
+}
+
+/* Container da tabela para garantir largura total e rolagem se necessário */
+.content-table {
+    width: 100%;
+    overflow-x: auto; /* Permite rolagem horizontal em telas pequenas */
+}
+
+/* Faz a tabela ocupar 100% da largura do container */
+table {
+    width: 100%;
+}
+
+/* Estilização específica para a coluna de Ações */
+.mat-column-acoes {
+    width: 120px; /* Tamanho fixo para não ficar muito larga ou estreita */
+    text-align: center; /* Centraliza o conteúdo */
+}
+
+/* Espaçamento entre os ícones de ação (Edit e Delete) */
+.mat-column-acoes a {
+    margin: 0 10px;
+    text-decoration: none; /* Remove sublinhado do link */
+    cursor: pointer;
+}
+
+/* Filtro (opcional, caso adicione depois) */
+mat-form-field {
+    width: 100%;
+}

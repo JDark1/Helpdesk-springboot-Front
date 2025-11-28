@@ -1,0 +1,100 @@
+/* -------------------------------------------------------------------------- */
+/* AJUSTES GERAIS E LAYOUT */
+/* -------------------------------------------------------------------------- */
+.container {
+    height: 100vh;
+    background-color: #ffffff;
+}
+
+.sidenav {
+    width: 130px;
+    /* Fundo CLARO */
+    background-color: #ffffff;
+    /* Define cor de texto padrão (escura) para o sidenav */
+    color: #000000; 
+}
+
+mat-nav-list {
+    overflow: hidden;
+    padding: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ESTILO DOS ITENS DE NAVEGAÇÃO */
+/* -------------------------------------------------------------------------- */
+
+/* Cor do texto e dos ícones para todos os itens na lista de navegação */
+.sidenav .mat-list-item, 
+.sidenav .mat-list-item .mat-icon,
+.sidenav .mat-list-item span,
+a {
+    color: #000000 !important; /* Força cor escura para o texto e ícone */
+    text-decoration: none;
+}
+
+/* Ajuste de margem (seletor simplificado) */
+mat-icon {
+    margin-right: 10px;
+}
+
+/* Efeito Hover CLARO: Fundo cinza escuro no hover não é modo claro, mudando para cinza claro */
+.sidenav .mat-list-item:hover {
+    background-color: #eeeeee; /* Cinza bem claro (modo claro) */
+}
+
+/* Conteúdo principal */
+.conteudo {
+    padding: 20px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ESTILO DO BOTÃO DE MENU (Ajustado para CLARO/Primário) */
+/* -------------------------------------------------------------------------- */
+
+.botao-menu{
+    width: 40px; /* CORRIGIDO */
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Sombra mais suave */
+    transition: all 0.2s ease-in-out;
+    padding: 0;
+    /* Estilo de botão de ação (ex: primário/escuro) */
+    color: #ffffff; /* Cor do ícone */
+    background-color: #3f51b5; /* Cor primária do Material */
+}
+
+.botao-menu .icon-menu, .icon-menu{
+    /* Ícone interno do botão e ícone de menu */
+    color: #ffffff; 
+    align-items: center;
+    justify-content: center;
+    margin: 5px;
+}
+
+.botao-menu:active {
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+    transform: translateY(1px);
+}
+
+/* -------------------------------------------------------------------------- */
+/* LOGO E BARRA DE TÍTULO */
+/* -------------------------------------------------------------------------- */
+
+.logo-toolbar {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 10px 0; 
+    height: auto; 
+    /* Adicionando um fundo levemente destacado para a logo (opcional) */
+    background-color: #f5f5f5; 
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+    max-width: 80%; 
+    width: 150px; 
+    height: auto; 
+    max-height: 100px; 
+}

@@ -1,0 +1,28 @@
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.status-prioridade {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.status-prioridade mat-form-field {
+    width: 100%;
+}
+
+.area-obs {
+    min-height: 100px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

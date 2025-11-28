@@ -1,0 +1,27 @@
+.container {
+    padding: 2rem;
+}
+
+.btn-novo {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+}
+
+.edit {
+    color: #fbc02d; /* Amber */
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.delete {
+    color: #e53935; /* Red */
+    cursor: pointer;
+}
+
+/* Cores para Status e Prioridade (Exemplos) */
+.ABERTO, .BAIXA { color: #43a047; font-weight: bold; }
+.ANDAMENTO, .MEDIA { color: #fbc02d; font-weight: bold; }
+.ENCERRADO, .ALTA { color: #e53935; font-weight: bold; }

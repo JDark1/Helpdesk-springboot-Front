@@ -1,0 +1,34 @@
+.container {
+    width: 100%;
+    padding: 0 2rem;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: 20px 0;
+}
+
+button {
+    margin-bottom: 20px;
+}
+
+.content-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+}
+
+/* Coluna de Ações */
+.mat-column-acoes {
+    width: 120px;
+    text-align: center;
+}
+
+.mat-column-acoes a {
+    margin: 0 10px;
+    text-decoration: none;
+    cursor: pointer;
+}

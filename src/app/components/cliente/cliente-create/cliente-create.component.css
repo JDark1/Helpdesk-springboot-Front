@@ -1,0 +1,33 @@
+.container {
+    max-width: 600px; /* Um pouco mais estreito para formulários verticais fica mais elegante */
+    margin: 20px auto;
+}
+
+/* Faz com que os campos ocupem toda a largura da linha */
+.full-width {
+    width: 100%;
+}
+
+/* Estilização da área dos checkboxes */
+.perfis-checkbox {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+}
+
+.perfis-checkbox mat-checkbox {
+    margin-right: 20px;
+}
+
+/* Botões alinhados à direita */
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilo opcional para o título do card */
+mat-card-header {
+    margin-bottom: 20px;
+}

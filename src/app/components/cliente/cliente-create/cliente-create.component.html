@@ -1,0 +1,37 @@
+<div class="container">
+    <mat-card class="mat-elevation-z8">
+        <mat-card-header>
+            <mat-card-title>Cadastro de Cliente</mat-card-title>
+            <mat-card-subtitle>Crie um novo cliente no sistema</mat-card-subtitle>
+        </mat-card-header>
+
+        <form [formGroup]="formGroup" (ngSubmit)="create()">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nome</mat-label>
+                <input matInput formControlName="nome" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>CPF</mat-label>
+                <input matInput formControlName="cpf" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" required>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Senha</mat-label>
+                <input matInput formControlName="senha" type="password" required>
+            </mat-form-field>
+            
+            <div class="perfis-checkbox">
+                <mat-checkbox (change)="addPerfil('CLIENTE')" [checked]="formGroup.get('perfis')?.value.includes('CLIENTE')">Cliente</mat-checkbox>
+            </div>
+            
+            <button mat-raised-button color="primary" type="submit" [disabled]="formGroup.invalid">Salvar</button>
+            <button mat-raised-button color="warn" routerLink="../">Cancelar</button>
+        </form>
+    </mat-card>
+</div>

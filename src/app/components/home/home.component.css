@@ -1,0 +1,11 @@
+.card {
+    width: 90%;
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.banner {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+}
