@@ -27,7 +27,7 @@
             </mat-form-field>
 
             <div class="perfis-checkbox">
-                <mat-checkbox (change)="addPerfil('ADMIN')"
+                <mat-checkbox *ngIf="podeCriarAdmin" (change)="addPerfil('ADMIN')"
                     [checked]="formGroup.get('perfis')?.value.includes('ADMIN')">Administrador</mat-checkbox>
                 <mat-checkbox (change)="addPerfil('TECNICO')"
                     [checked]="formGroup.get('perfis')?.value.includes('TECNICO')">Técnico</mat-checkbox>

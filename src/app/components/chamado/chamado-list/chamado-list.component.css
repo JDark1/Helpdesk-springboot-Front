@@ -25,3 +25,15 @@ table {
 .ABERTO, .BAIXA { color: #43a047; font-weight: bold; }
 .ANDAMENTO, .MEDIA { color: #fbc02d; font-weight: bold; }
 .ENCERRADO, .ALTA { color: #e53935; font-weight: bold; }
+
+.edit {
+    color: #fbc02d; /* Amber */
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.details {
+    color: #1976d2; /* Cor azul primária, como um link de detalhes */
+    margin-right: 10px;
+    cursor: pointer;
+}

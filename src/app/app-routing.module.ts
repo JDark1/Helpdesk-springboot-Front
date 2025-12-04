@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AuthGuard } from './auth/auth.guard';
+import { AuthGuard } from './auth/auth.guard'; // Certifique-se que o caminho esteja correto
 
 // Componentes Gerais
 import { NavComponent } from './components/nav/nav.component';
@@ -25,11 +25,16 @@ import { ClienteDeleteComponent } from './components/cliente/cliente-delete/clie
 import { ChamadoListComponent } from './components/chamado/chamado-list/chamado-list.component';
 import { ChamadoCreateComponent } from './components/chamado/chamado-create/chamado-create.component';
 import { ChamadoUpdateComponent } from './components/chamado/chamado-update/chamado-update.component';
+import { ChamadoUpdateComponent as ChamadoReadComponent } from './components/chamado/chamado-update/chamado-update.component';
+
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   {
-    path: 'nav', component: NavComponent, canActivate: [AuthGuard], children: [
+    path: 'nav', 
+    component: NavComponent, 
+    canActivate: [AuthGuard], // <-- ESTA LINHA PROTEGE TODAS AS ROTAS FILHAS
+    children: [
       { path: 'home', component: HomeComponent },
 
       // ROTAS DE TÉCNICOS
@@ -57,7 +62,7 @@ const routes: Routes = [
       { path: 'chamados', component: ChamadoListComponent },
       { path: 'chamados/create', component: ChamadoCreateComponent },
       { path: 'chamados/update/:id', component: ChamadoUpdateComponent },
-      { path: 'chamados/read/:id', component: ChamadoUpdateComponent }, // Reutiliza Update para leitura
+      { path: 'chamados/read/:id', component: ChamadoReadComponent, data: { mode: 'read' } }, // Reutiliza Update para leitura
     ]
   },
   

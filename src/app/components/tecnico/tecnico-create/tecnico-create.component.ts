@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Tecnico } from 'src/app/models/tecnico';
+import { AuthService } from 'src/app/services/auth.service'; // ✅ Importação do AuthService
 import { TecnicoService } from 'src/app/services/tecnico.service';
 
 @Component({
@@ -18,9 +19,12 @@ export class TecnicoCreateComponent implements OnInit {
     cpf: '',
     email: '',
     senha: '',
-    perfis: ['CLIENTE'], // Perfil inicial padrão
+    perfis: ['TECNICO', 'CLIENTE'], 
     dataCriacao: ''
   };
+
+  // ✅ Variável de controle de permissão
+  podeCriarAdmin: boolean = false;
 
   formGroup: FormGroup; 
 
@@ -28,39 +32,60 @@ export class TecnicoCreateComponent implements OnInit {
     private service: TecnicoService,
     private router: Router,
     private toast: ToastrService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private authService: AuthService // ✅ Injeção do AuthService
   ) { 
     this.formGroup = this.fb.group({
       nome: ['', Validators.required],
-      cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]], // Adicionar validação de CPF se necessário
+      cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]],
       email: ['', [Validators.required, Validators.email]],
       senha: ['', Validators.required],
-      perfis: [['CLIENTE'], Validators.required] // Usar array para perfis
+      perfis: [['TECNICO', 'CLIENTE'], Validators.required] 
     });
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    // ✅ Verifica se o usuário atual tem a role ADMIN
+    // Usamos hasRole('ADMIN') que já trata o prefixo ROLE_ internamente
+    this.podeCriarAdmin = this.authService.hasRole('ADMIN');
+  }
 
   create(): void {
     if (this.formGroup.valid) {
-      this.service.create(this.formGroup.value).subscribe(() => {
-        this.toast.success('Técnico cadastrado com sucesso!', 'Cadastro');
-        this.router.navigate(['nav/tecnicos']);
-      }, ex => {
-        this.toast.error(ex.error.error, 'Erro no Cadastro');
-      });
+        this.service.create(this.formGroup.value).subscribe(() => {
+            this.toast.success('Técnico cadastrado com sucesso!', 'Cadastro');
+            this.router.navigate(['nav/tecnicos']);
+        }, ex => {
+            if (Array.isArray(ex.error.errors)) {
+                ex.error.errors.forEach(err => {
+                    this.toast.error(`${err.fieldName}: ${err.message}`, 'Erro de Validação');
+                });
+            } else {
+                this.toast.error(ex.error.error, 'Erro no Cadastro');
+            }
+        });
     } else {
-      this.toast.warning('Preencha todos os campos corretamente!', 'Validação');
+        this.toast.warning('Preencha todos os campos corretamente!', 'Validação');
     }
   }
 
-  // Método auxiliar para adicionar/remover perfis
   addPerfil(perfil: string): void {
-    const perfis: string[] = this.formGroup.get('perfis')?.value || [];
-    if (perfis.includes(perfil)) {
-      this.formGroup.get('perfis')?.setValue(perfis.filter(p => p !== perfil));
+    const perfis: string[] = this.formGroup.get('perfis')?.value || []; 
+    const perfilUpper = perfil.toUpperCase();
+
+    if (perfis.includes(perfilUpper)) {
+      // Remove perfil (exceto obrigatórios)
+      if (perfilUpper !== 'CLIENTE' && perfilUpper !== 'TECNICO') {
+          this.formGroup.get('perfis')?.setValue(perfis.filter(p => p !== perfilUpper));
+      }
     } else {
-      this.formGroup.get('perfis')?.setValue([...perfis, perfil]);
+      // ✅ PROTEÇÃO EXTRA: Impede inserção via código se não for admin
+      if (perfilUpper === 'ADMIN' && !this.podeCriarAdmin) {
+        this.toast.error('Você não tem permissão para criar administradores.', 'Acesso Negado');
+        return;
+      }
+      // Adiciona perfil
+      this.formGroup.get('perfis')?.setValue([...perfis, perfilUpper]);
     }
   }
 }

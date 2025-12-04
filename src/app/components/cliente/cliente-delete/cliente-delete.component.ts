@@ -56,6 +56,12 @@ export class ClienteDeleteComponent implements OnInit {
     }
   }
 
+  /**
+   * Método auxiliar para exibir os perfis de forma legível no HTML.
+   * Converte um array de strings (perfis) em uma única string separada por vírgulas.
+   * @param perfis Array de perfis (ex: ['CLIENTE'])
+   * @returns String formatada (ex: "CLIENTE")
+   */
   getPerfis(perfis: string[]): string {
     return perfis.join(', ');
   }

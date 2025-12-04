@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Tecnico } from 'src/app/models/tecnico';
 import { TecnicoService } from 'src/app/services/tecnico.service';
+import { AuthService } from 'src/app/services/auth.service'; // ✅ Importado
 
 @Component({
   selector: 'app-tecnico-update',
@@ -25,12 +26,16 @@ export class TecnicoUpdateComponent implements OnInit {
 
   formGroup: FormGroup;
 
+  // ✅ Variável de controle de permissão
+  podeCriarAdmin: boolean = false;
+
   constructor(
     private service: TecnicoService,
     private router: Router,
     private toast: ToastrService,
     private fb: FormBuilder,
-    private route: ActivatedRoute // Injeta o serviço de rota para pegar o ID
+    private route: ActivatedRoute,
+    private authService: AuthService // ✅ Injetado
   ) {
     // Inicializa o formulário reativo
     this.formGroup = this.fb.group({
@@ -45,10 +50,13 @@ export class TecnicoUpdateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // 1. Pega o ID da URL
+    // ✅ 1. Verifica se o usuário atual tem a role ADMIN
+    this.podeCriarAdmin = this.authService.hasRole('ADMIN');
+
+    // 2. Pega o ID da URL
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      // 2. Busca o técnico pelo ID
+      // 3. Busca o técnico pelo ID
       this.findById(id);
     }
   }
@@ -89,13 +97,22 @@ export class TecnicoUpdateComponent implements OnInit {
     });
   }
 
-  // Método auxiliar para adicionar/remover perfis (igual ao create)
+  // Método auxiliar para adicionar/remover perfis (atualizado com a lógica de segurança)
   addPerfil(perfil: string): void {
     const perfis: string[] = this.formGroup.get('perfis')?.value || [];
-    if (perfis.includes(perfil)) {
-      this.formGroup.get('perfis')?.setValue(perfis.filter(p => p !== perfil));
+    const perfilUpper = perfil.toUpperCase();
+
+    if (perfis.includes(perfilUpper)) {
+      // Se presente: Remove o perfil
+      this.formGroup.get('perfis')?.setValue(perfis.filter(p => p !== perfilUpper));
     } else {
-      this.formGroup.get('perfis')?.setValue([...perfis, perfil]);
+      // ✅ PROTEÇÃO: Impede inserção de ADMIN se o usuário logado não tiver permissão
+      if (perfilUpper === 'ADMIN' && !this.podeCriarAdmin) {
+        this.toast.error('Você não tem permissão para adicionar o perfil de Administrador.', 'Acesso Negado');
+        return;
+      }
+      // Se ausente: Adiciona o perfil
+      this.formGroup.get('perfis')?.setValue([...perfis, perfilUpper]);
     }
   }
 }

@@ -1,28 +1,38 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
-import { AuthService } from '../services/auth.service'; // Ajuste o caminho conforme necessário
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { Observable } from 'rxjs';
+import { AuthService } from '../services/auth.service';// Importe seu serviço de autenticação
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard implements CanActivate {
-  
+
   constructor(
-    private authService: AuthService, 
-    private router: Router
+    private authService: AuthService,
+    private router: Router,
+    private toast: ToastrService
   ) { }
 
+  /**
+   * Verifica se o usuário tem permissão para ativar a rota.
+   * Se o usuário estiver autenticado (token válido), permite o acesso. Caso contrário,
+   * exibe uma mensagem de erro e redireciona para a página de login.
+   */
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): boolean {
-    
-    // 1. Chama o método isAuthenticated() do AuthService
+    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+
+    // 1. Verifica se o usuário está autenticado usando o método do AuthService
     if (this.authService.isAuthenticated()) {
-      return true; // Permite o acesso à rota
+      // 2. Se estiver autenticado, permite a navegação
+      return true;
     }
-    
-    // 2. Se não estiver autenticado, redireciona para a tela de login
-    this.router.navigate(['/login']); 
-    return false; // Bloqueia o acesso
+
+    // 3. Se não estiver autenticado (token inexistente ou expirado), notifica o usuário e redireciona para o login
+    this.toast.error('Você precisa estar logado para acessar esta página!', 'Acesso Negado');
+    this.router.navigate(['/login']);
+    return false;
   }
 }

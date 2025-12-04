@@ -56,7 +56,7 @@ export class LoginComponent implements OnInit {
             const token = tokenComBearer.substring(7); 
             
             // CORREÇÃO: Chama o método com o nome padronizado
-            this.authService.sucessfulLogin(token); 
+            this.authService.successfulLogin(token); 
             
             this.toastr.success('Login efetuado com sucesso!', 'Login'); 
             this.router.navigate(['/nav']); 

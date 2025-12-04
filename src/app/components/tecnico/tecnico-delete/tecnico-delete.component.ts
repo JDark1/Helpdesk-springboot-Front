@@ -58,7 +58,12 @@ export class TecnicoDeleteComponent implements OnInit {
     }
   }
 
-  // Método auxiliar para exibir os perfis de forma legível
+  /**
+   * Método auxiliar para exibir os perfis de forma legível no HTML.
+   * Converte um array de strings (perfis) em uma única string separada por vírgulas.
+   * @param perfis Array de perfis (ex: ['ADMIN', 'TECNICO'])
+   * @returns String formatada (ex: "ADMIN, TECNICO")
+   */
   getPerfis(perfis: string[]): string {
     return perfis.join(', ');
   }

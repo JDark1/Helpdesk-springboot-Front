@@ -6,7 +6,7 @@
         </mat-card-header>
 
         <form [formGroup]="formGroup" (ngSubmit)="update()">
-            
+
             <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Nome</mat-label>
                 <input matInput formControlName="nome" required>
@@ -19,7 +19,7 @@
             <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Email</mat-label>
                 <input matInput formControlName="email"> </mat-form-field>
-            
+
             <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Nova Senha (deixe vazio para manter a atual)</mat-label>
                 <input matInput formControlName="senha" type="password">
@@ -28,11 +28,14 @@
             <div class="perfis-checkbox">
                 <p>Data de Criação: {{ tecnico.dataCriacao | date: 'dd/MM/yyyy' }}</p>
 
-                <mat-checkbox (change)="addPerfil('ADMIN')" [checked]="formGroup.get('perfis')?.value.includes('ADMIN')">Administrador</mat-checkbox>
-                <mat-checkbox (change)="addPerfil('TECNICO')" [checked]="formGroup.get('perfis')?.value.includes('TECNICO')">Técnico</mat-checkbox>
-                <mat-checkbox (change)="addPerfil('CLIENTE')" [checked]="formGroup.get('perfis')?.value.includes('CLIENTE')">Cliente</mat-checkbox>
+                <!-- ✅ PROTEÇÃO: Só exibe o checkbox ADMIN se o usuário logado tiver permissão -->
+                <mat-checkbox *ngIf="podeCriarAdmin" (change)="addPerfil('ADMIN')"
+                    [checked]="formGroup.get('perfis')?.value.includes('ADMIN')">Administrador</mat-checkbox>
+
+                <mat-checkbox (change)="addPerfil('TECNICO')"
+                    [checked]="formGroup.get('perfis')?.value.includes('TECNICO')">Técnico</mat-checkbox>
             </div>
-            
+
             <div class="buttons">
                 <button mat-raised-button color="primary" type="submit">Atualizar</button>
                 <button mat-raised-button color="warn" routerLink="../../">Cancelar</button>
